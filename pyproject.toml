@@ -1,0 +1,37 @@
+[project]
+name = "core"
+version = "0.1.0"
+description = "Proyect made to download midv500."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ipython>=8.18.0",       # CORREGIDO: Bajado de 9.8.0 a 8.x
+    "matplotlib>=3.10.0",
+    "midv500>=0.2.1",
+    "pillow>=10.0.0",        # Ajustado para compatibilidad
+    "ultralytics>=8.3.0",    # Necesario para YOLO
+    "torch>=2.5.1",          # Añadido explícitamente
+    "torchvision>=0.20.1",   # Añadido explícitamente
+    "torchaudio>=2.5.1",     # Añadido explícitamente
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/core"]
+
+# --- CONFIGURACIÓN DE CUDA (NVIDIA) ---
+
+# 1. Definimos el repositorio de PyTorch con CUDA 12.4
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+# 2. Obligamos a uv a descargar estos paquetes DE ESE repositorio
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+torchaudio = { index = "pytorch-cu124" }
